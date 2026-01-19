@@ -1,0 +1,181 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CIRDB.ViewModels"
+		xmlns:models="using:CIRDB.Models"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:i="clr-namespace:Avalonia.Xaml.Interactivity;assembly=Avalonia.Xaml.Interactivity"
+        xmlns:ia="clr-namespace:Avalonia.Xaml.Interactions.Core;assembly=Avalonia.Xaml.Interactions"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="CIRDB.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="CIRDB">
+
+	<Design.DataContext>
+		<vm:MainWindowViewModel/>
+	</Design.DataContext>
+
+	<Design.DataContext>
+		<vm:MainWindowViewModel/>
+	</Design.DataContext>
+
+	<DockPanel>
+		<StackPanel DockPanel.Dock="Top" Orientation="Vertical">
+			<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+
+
+				<ComboBox ItemsSource="{Binding Scanners}"
+						  SelectedItem="{Binding SelectedScanner, Mode=TwoWay}"
+						  PlaceholderText="Выберите Сканер"
+						  Width="200"
+						  Margin="10">
+					<ComboBox.ItemTemplate>
+						<DataTemplate>
+							<TextBlock Text="{Binding Name}"/>
+						</DataTemplate>
+					</ComboBox.ItemTemplate>
+					<i:Interaction.Behaviors>
+						<ia:EventTriggerBehavior EventName="DropDownOpened">
+							<ia:InvokeCommandAction Command="{Binding UpdateItemsCommand}"/>
+						</ia:EventTriggerBehavior>
+						<ia:EventTriggerBehavior EventName="SelectionChanged">
+							<ia:InvokeCommandAction Command="{Binding SelectScannerCommand}"/>
+						</ia:EventTriggerBehavior>
+					</i:Interaction.Behaviors>
+				</ComboBox>
+
+				<!-- Кнопка сканирования -->
+				<Button Content="Sсan Images"
+						Command="{Binding ScanImagesCommand}"
+						IsEnabled="{Binding PrinterChoosen}"
+						Margin="5"/>
+				<!-- Кнопка получения из папки -->
+				<Button Content="Load From Folder"
+						Command="{Binding LoadImagesCommand}"
+						Margin="5"/>
+
+				<!-- Кнопка удаления -->
+				<Button Content="Delete Selected"
+						Command="{Binding DeleteSelectedCommand}"
+						Margin="5"/>
+
+				<!-- Кнопка добавления в бд -->
+				<Button Content="Add Selected to Db"
+						Command="{Binding AddImagesToDbCommand}"
+						Margin="5"/>
+
+				<!-- Кнопка создания пдф из выбранного -->
+				<Button Content="Make PDF"
+						Command="{Binding MakePdfCommand}"
+						Margin="5"/>
+
+				<!-- Кнопка создания пдф из выбранного -->
+				<Button Content="Previous DB Page"
+						Command="{Binding PreviousPageCommand}"
+						Margin="5"/>
+
+				<!-- Кнопка создания пдф из выбранного -->
+				<Button Content="Next DB Page"
+						Command="{Binding NextPageCommand}"
+						Margin="5"/>
+
+				<Button Content="Обновить"
+					Command="{Binding UpdateApplicationCommand}"
+					IsVisible="{Binding UpdateAvailable}"
+					Margin="15"/>
+
+			</StackPanel>
+
+			<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+
+				<ComboBox ItemsSource="{Binding Dpi}"
+						  IsEnabled="{Binding CanEditDpi}"
+						  SelectedItem="{Binding SelectedDpi}"
+						  PlaceholderText="DPI"
+						  Width="68"
+						  Margin="10">
+				</ComboBox>
+
+				<ComboBox ItemsSource="{Binding Depth}"
+						  IsEnabled="{Binding CanEditDepth}"
+						  SelectedItem="{Binding SelectedDepth}"
+						  PlaceholderText="Depth"
+						  Width="100"
+						  Margin="10">
+				</ComboBox>
+
+				<ComboBox ItemsSource="{Binding PaperSize}"
+						  IsEnabled="{Binding CanEditPaperSize}"
+						  SelectedItem="{Binding SelectedPaperSize}"
+						  PlaceholderText="Size"
+						  Width="100"
+						  Margin="10">
+				</ComboBox>
+
+				<CheckBox BorderBrush="Black"
+						  IsEnabled="{Binding CanEditDuplex}"
+						  IsChecked="{Binding UseDuplex, Mode=TwoWay}"
+						  Margin="10"
+						  BorderThickness="2">
+					<TextBlock Text="Duplex enabled" 
+		            FontSize="14"/>
+				</CheckBox>
+
+			</StackPanel>
+
+			<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+
+				<!-- Кнопка Гет -->
+				<Button Content="Get"
+						Command="{Binding GetCommand}"
+						Margin="5"/>
+
+				<!-- Кнопка Пост -->
+				<Button Content="Post"
+						Command="{Binding PostCommand}"
+						Margin="5"/>
+
+				<!-- Кнопка Патч -->
+				<Button Content="Patch"
+						Command="{Binding EditCommand}"
+						Margin="5"/>
+
+				<!-- Кнопка Делит -->
+				<Button Content="Delete"
+						Command="{Binding DeleteCommand}"
+						Margin="5"/>
+
+			</StackPanel>
+		</StackPanel>
+		
+
+		
+		
+
+		<!-- Список изображений -->
+		<ScrollViewer>
+			<ItemsControl ItemsSource="{Binding Images}">
+				<ItemsControl.ItemsPanel>
+					<ItemsPanelTemplate>
+						<WrapPanel Orientation="Horizontal"/>
+					</ItemsPanelTemplate>
+				</ItemsControl.ItemsPanel>
+
+				<ItemsControl.ItemTemplate>
+					<DataTemplate DataType="models:ImageItem">
+						<StackPanel>
+							<CheckBox IsChecked="{Binding IsSelected}"
+									  Content="Выбрать"/>
+							<Image Source="{Binding Image}"
+								   Width="200"
+								   Margin="5"
+								   Stretch="Uniform"/>
+						</StackPanel>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</ScrollViewer>
+	</DockPanel>
+
+</Window>

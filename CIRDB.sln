@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36109.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CIRDB", "CIRDB\CIRDB.csproj", "{17598CD2-FD8A-AB63-9107-363ACF3C3816}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CIRDB.Updater", "CIRDB.Updater\CIRDB.Updater.csproj", "{C45465F8-1478-9581-C31B-B26F4A1044D8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{17598CD2-FD8A-AB63-9107-363ACF3C3816}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{17598CD2-FD8A-AB63-9107-363ACF3C3816}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{17598CD2-FD8A-AB63-9107-363ACF3C3816}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{17598CD2-FD8A-AB63-9107-363ACF3C3816}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C45465F8-1478-9581-C31B-B26F4A1044D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C45465F8-1478-9581-C31B-B26F4A1044D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C45465F8-1478-9581-C31B-B26F4A1044D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C45465F8-1478-9581-C31B-B26F4A1044D8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {58C86CE3-DDB6-4232-A288-E709A24A6F03}
+	EndGlobalSection
+EndGlobal

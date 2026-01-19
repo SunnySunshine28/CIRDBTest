@@ -1,0 +1,10 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs/CIRDB
+/CIRDB/bin/Debug/net8.0
+/CIRDB/obj
+/CIRDB/.vs
+/CIRDB.Updater/.vs
+/CIRDB.Updater/obj
